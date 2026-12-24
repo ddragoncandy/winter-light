@@ -1,0 +1,88 @@
+/* ============================================================
+   THE WINTER LIGHT · GIÁNG SINH 2026
+   base.css — reset, design tokens, nền trời đêm navy → xanh rêu
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* bầu trời: navy đêm → xanh rêu */
+  --navy-950: #030d1b;
+  --navy-900: #061627;
+  --navy-800: #0a2035;
+  --navy-700: #0e2d40;
+  --moss-800: #123d3e;
+  --moss-700: #184a44;
+  --moss-600: #1f5a4c;
+  --moss-500: #2a6b57;
+
+  /* ánh sáng vàng ấm */
+  --gold: #f6c65b;
+  --gold-soft: #ffe6a6;
+  --gold-deep: #e2a43a;
+  --warm: #ffd27a;
+
+  /* chữ & bề mặt */
+  --ink: #eef6f2;
+  --muted: #9dbbb2;
+  --panel: rgba(6, 21, 34, .68);
+  --line: rgba(238, 246, 242, .14);
+
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  position: relative;
+  height: 100dvh;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  background:
+    url("../img/night-bg-old.jpg") center / cover no-repeat,
+    radial-gradient(70% 46% at 50% 66%, rgba(72, 160, 128, .34) 0%, rgba(72, 160, 128, 0) 70%),
+    linear-gradient(rgba(4, 10, 16, 0.7), rgba(4, 10, 16, 0.7)),
+    linear-gradient(180deg,
+      var(--navy-950) 0%,
+      var(--navy-900) 22%,
+      var(--navy-800) 40%,
+      var(--navy-700) 54%,
+      var(--moss-800) 68%,
+      var(--moss-700) 82%,
+      var(--moss-500) 100%);
+}
+
+/* nền tối dần theo số đèn đã thắp (--lit 0→1) để làm nổi bật chủ thể */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #030a12;
+  opacity: calc(var(--lit, 0) * .4);
+  transition: opacity .8s ease;
+}
+
+button { font-family: inherit; }
+
+/* ============================================================
+   Tuyết rơi (canvas)
+   ============================================================ */
+.snowfall {
+  position: fixed;
+  inset: 0;
+  z-index: 3;            /* tuyết rơi phía trước khung cảnh, sau lớp UI */
+  pointer-events: none;
+}

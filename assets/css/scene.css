@@ -1,0 +1,317 @@
+/* ============================================================
+   scene.css — khung cảnh SVG: sao, châu, bóng đèn, hộp quà, người tuyết,
+   (cảnh nền: đồi, rừng, nhà, tuyết — nằm trong assets/img/night-bg.png)
+   ============================================================ */
+
+#scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  font-family: var(--font);
+}
+#scene .bulb,
+#scene .gift { pointer-events: auto; }
+.star { pointer-events: none; outline: none; }
+.star__hit { fill: transparent; stroke: none; pointer-events: none; }
+#scene.complete .star__hit { pointer-events: auto; cursor: pointer; }
+#scene.complete .star:hover .star__body { filter: drop-shadow(0 0 26px rgba(255, 228, 150, 1)); }
+.star:focus-visible .star__hit { stroke: var(--gold); stroke-width: 3; }
+
+/* ---------- ngôi sao có facet ---------- */
+.star__aura {
+  opacity: .38;
+  transition: opacity 1s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star__rays {
+  opacity: 0;
+  transition: opacity 1s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.star__body {
+  opacity: .5;
+  filter: saturate(.55) brightness(.8) drop-shadow(0 0 7px rgba(255, 205, 100, .25));
+  transition: opacity 1s, filter 1s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.complete .star__aura { opacity: 1; animation: auraPulse 3.4s ease-in-out infinite; }
+.complete .star__rays { opacity: .85; animation: raysSpin 38s linear infinite; }
+.complete .star__body {
+  opacity: 1;
+  filter: drop-shadow(0 0 20px rgba(255, 214, 118, .95));
+  animation: starPop .95s cubic-bezier(.2, 1.5, .4, 1);
+}
+
+@keyframes auraPulse {
+  0%, 100% { transform: scale(.9);  opacity: .78; }
+  50%      { transform: scale(1.1); opacity: 1; }
+}
+@keyframes raysSpin { to { transform: rotate(360deg); } }
+@keyframes starPop {
+  0%   { transform: scale(.72) rotate(-22deg); }
+  60%  { transform: scale(1.22) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+/* ---------- cực quang (aurora) ---------- */
+#aurora { pointer-events: none; mix-blend-mode: screen; opacity: 0; transition: opacity 1.5s ease; }
+#scene.aurora-on #aurora { opacity: .6; }
+#scene.aurora-on .aurora__glow { animation: auroraBreathe 14s ease-in-out infinite; }
+#scene.aurora-on .aurora__curtain { animation: auroraBreathe 9s ease-in-out infinite -3s; }
+@keyframes auroraBreathe { 0%, 100% { opacity: .82; } 50% { opacity: 1; } }
+
+/* ---------- châu thuỷ tinh trang trí ---------- */
+.ornament__cord  { stroke: rgba(255, 226, 170, .45); stroke-width: 1.4; }
+.ornament__cap   { fill: #e2c37c; }
+.ornament__ball  { stroke: rgba(255, 255, 255, .22); stroke-width: 1; }
+.ornament__shine { fill: rgba(255, 255, 255, .62); }
+
+/* ---------- vùng sáng cục bộ quanh bóng đèn đã thắp ---------- */
+.bulb__pool {
+  opacity: 0;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  transition: opacity .65s ease;
+}
+.bulb__pool.is-lit { opacity: 1; }
+
+/* ---------- bóng đèn tương tác ---------- */
+.bulb { cursor: pointer; outline: none; }
+.bulb__hit   { fill: transparent; stroke: none; }
+.bulb__halo  { opacity: 0; transition: opacity .55s; }
+.bulb__loop  { stroke: #c9bfa6; stroke-width: 1.8; transition: stroke .45s; }
+.bulb__cap   { fill: #cfc4a8; transition: fill .45s; }
+.bulb__glass {
+  fill: url(#bulbOffG);
+  stroke: rgba(190, 225, 225, .45);
+  stroke-width: 1.3;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: fill .45s, stroke .45s;
+}
+.bulb__shine {
+  fill: none;
+  stroke: rgba(235, 250, 250, .55);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  transition: stroke .45s;
+}
+
+.bulb:hover .bulb__glass { stroke: rgba(235, 248, 240, .95); }
+.bulb:hover .bulb__halo  { opacity: .3; }
+.bulb:focus-visible .bulb__glass { stroke: var(--gold); stroke-width: 3; }
+
+.bulb.is-lit .bulb__glass { fill: url(#bulbG); stroke: rgba(255, 240, 200, .95); }
+.bulb.is-lit .bulb__shine { stroke: rgba(255, 255, 255, .95); }
+.bulb.is-lit .bulb__cap   { fill: #e8c98a; }
+.bulb.is-lit .bulb__loop  { stroke: #e8c98a; }
+.bulb.is-lit .bulb__halo  { opacity: .55; }
+.bulb.is-lit .bulb__glass { animation: bulbPop .5s cubic-bezier(.2, 1.5, .4, 1); }
+
+@keyframes bulbPop {
+  0%   { transform: scale(.55); }
+  55%  { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- vòng gợi ý bóng kế tiếp ---------- */
+.hint-ring {
+  fill: rgba(255, 214, 120, .08);
+  stroke: #ffd97a;
+  stroke-width: 2.2;
+  pointer-events: none;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: hintRing 1.7s ease-out infinite;
+}
+@keyframes hintRing {
+  0%   { transform: scale(.62); opacity: .95; }
+  70%  { transform: scale(1.5); opacity: 0; }
+  100% { transform: scale(1.5); opacity: 0; }
+}
+
+
+
+/* ---------- hộp quà ---------- */
+.gift {
+  cursor: default;
+  transition: filter .5s;
+  filter: none;
+}
+.gift:focus,
+.gift:focus-visible { outline: none; }
+
+.gift__hit { fill: transparent; stroke: none; }
+.gift__lid {
+  transform-box: fill-box;
+  transform-origin: 50% 82%;
+  transition: transform .7s cubic-bezier(.2, .85, .3, 1), opacity .7s;
+}
+.gift__lidOpen {
+  opacity: 0;
+  transition: opacity .45s;
+  pointer-events: none;
+}
+.gift.is-open .gift__lidOpen { opacity: 1; }
+.gift__glow {
+  opacity: 0;
+  transition: opacity .5s .1s;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gift__inner { opacity: 0; transition: opacity .4s; }
+
+.gift.is-ready {
+  opacity: 1;
+  cursor: pointer;
+  animation: giftBob 2.5s ease-in-out infinite;
+  border-radius: none;
+}
+.gift.is-ready:hover { animation-play-state: paused; }
+
+.complete .gift.is-ready {
+  animation: giftPresent .95s cubic-bezier(.2, 1.3, .4, 1) .15s both,
+             giftBob 2.5s ease-in-out 1.25s infinite;
+}
+/*@keyframes giftPresent {
+  0%   { transform: translateY(26px); }
+  55%  { transform: translateY(-12px); }
+  68%  { transform: translateY(-9px) rotate(-3deg); }
+  80%  { transform: translateY(-9px) rotate(3deg); }
+  90%  { transform: translateY(-4px) rotate(-1.5deg); }
+  100% { transform: translateY(0) rotate(0); }
+}*/
+
+.gift.is-open {
+  opacity: 1;
+  cursor: pointer;
+  animation: none;
+  
+}
+.gift.is-open .gift__lid {
+  transform: translate(8px, -34px) rotate(-14deg);
+  opacity: 0;
+}
+.gift.is-open .gift__inner { opacity: 1; }
+.gift.is-open .gift__glow {
+  opacity: 1;
+  animation: giftGlowPulse 2.6s ease-in-out .55s infinite;
+}
+
+@keyframes giftBob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+@keyframes giftGlowPulse {
+  0%, 100% { transform: scale(.9); opacity: .85; }
+  50%      { transform: scale(1.08); opacity: 1; }
+}
+
+.gift.is-shaking { animation: giftShake .45s ease-in-out; }
+@keyframes giftShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-5px); }
+  40%      { transform: translateX(5px); }
+  60%      { transform: translateX(-3px); }
+  80%      { transform: translateX(3px); }
+}
+
+.gift__spark {
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.gift.is-open .gift__spark { animation: spark .95s ease-out forwards; }
+.gift.is-open .gift__spark:nth-child(2) { animation-delay: .07s; }
+.gift.is-open .gift__spark:nth-child(3) { animation-delay: .14s; }
+.gift.is-open .gift__spark:nth-child(4) { animation-delay: .2s; }
+.gift.is-open .gift__spark:nth-child(5) { animation-delay: .26s; }
+
+@keyframes spark {
+  0%   { opacity: 0; transform: translateY(8px) scale(.3); }
+  35%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-38px) scale(1.15); }
+}
+
+/* ---------- cây tối dần sáng theo số đèn ---------- */
+.tree image {
+  filter: brightness(calc(.68 + .16 * var(--lit, 0))) saturate(calc(.9 + .15 * var(--lit, 0)));
+  transition: filter .7s ease;
+}
+#treeGlow { opacity: calc(var(--lit, 0) * .25); transition: opacity .8s ease; }
+.star__burst { opacity: 0; transition: opacity 1.2s; transform-box: fill-box; transform-origin: center; }
+.complete .star__burst { opacity: .5; }
+
+/* ---------- hai ngôi nhà nhỏ ---------- */
+.house__shadow { fill: rgba(8, 24, 34, .42); }
+.house__wall   { fill: #2c574e; }
+.house__base   { fill: rgba(20, 32, 46, .22); transition: fill .7s, filter .7s; }
+.house.is-lit .house__base { fill: url(#bulbG); }
+.house__base-halo { fill: url(#haloG); opacity: 0; transition: opacity .9s; }
+.house.is-lit .house__base-halo { opacity: .66; }
+.house__chimney { fill: #1a2d3a; }
+.house__cap    { fill: #eef3f8; }
+.house__roof   { fill: #eef3f8; }
+.house__eave   { fill: #a9bdd0; }
+.house__door   { fill: #2a1d17; }
+.house__knob   { fill: var(--gold); }
+.house__glow   { opacity: 0; transition: opacity 1s; }
+.house.is-lit .house__glow { opacity: .5; }
+.house__win-glass { fill: #22394a; stroke: rgba(248, 230, 194, .55); stroke-width: 1.1; transition: fill .7s; }
+.house__win-bar { stroke: #2b1d15; stroke-width: 1.2; fill: none; }
+.house.is-lit .house__win-glass { fill: url(#bulbG); }
+.house__win-halo { opacity: 0; transition: opacity .9s; }
+.house.is-lit .house__win-halo { opacity: .55; }
+.house__puff { fill: url(#puffG); opacity: 0; transform-box: fill-box; transform-origin: center; }
+.house.is-smoking .house__puff { animation: smokeRise 5.5s linear infinite; }
+.house.is-smoking .house__puff:nth-child(2) { animation-delay: 1.4s; }
+.house.is-smoking .house__puff:nth-child(3) { animation-delay: 2.8s; }
+.house.is-smoking .house__puff:nth-child(4) { animation-delay: 4.2s; }
+.house.is-smoking .house__puff:nth-child(5) { animation-delay: 5.6s; }
+.house.is-smoking .house__puff:nth-child(6) { animation-delay: 6.4s; }
+
+
+/* ---------- chòm sao 20 ★ 26 ---------- */
+#sky .c-line {
+  fill: none;
+  stroke: rgba(255, 228, 160, .9);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: opacity .3s;
+}
+#sky.is-20 .c-line--20,
+#sky.is-26 .c-line--26 { opacity: 1; animation: skyDraw 1s ease .1s forwards; }
+@keyframes skyDraw { to { stroke-dashoffset: 0; } }
+#sky .c-star {
+  fill: #ffe8a8;
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity .5s ease, transform .55s cubic-bezier(.2, 1.5, .4, 1);
+}
+#sky.is-stars .c-star { opacity: 1; transform: scale(1); }
+#sky .c-link {
+  stroke: rgba(255, 228, 160, .6);
+  stroke-width: 1.8;
+  stroke-dasharray: 3 6;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity 1s .4s;
+}
+#sky.is-full .c-link { opacity: 1; }
+@keyframes smokeRise {
+  0%   { transform: translate(0, 0) scale(.75); opacity: 0; }
+  12%  { transform: translate(0, -2px) scale(1.35); opacity: .72; }
+  100% { transform: translate(14px, -114px) scale(2.7); opacity: 0; }
+}

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#071a2e">
+  <meta name="description" content="The Winter Light · Giáng Sinh 2026 — thắp sáng cây thông, đánh thức ngôi sao và mở những món quà nhỏ.">
+  <title>The Winter Light · Giáng Sinh 2026</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%84%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/scene.css">
+  <link rel="stylesheet" href="assets/css/ui.css">
+
+  <script defer src="assets/js/config.js"></script>
+  <script defer src="assets/js/audio.js"></script>
+  <script defer src="assets/js/effects.js"></script>
+  <script defer src="assets/js/scene.js"></script>
+  <script defer src="assets/js/app.js"></script>
+  <script defer src="assets/js/XmasMusicPlayer.js"></script>
+</head>
+
+<body>
+
+  <!-- ===== tuyết rơi ===== -->
+  <canvas class="snowfall" id="snow" aria-hidden="true"></canvas>
+
+  <!-- ===== header ===== -->
+  <header class="top">
+    <div class="brand">
+      <h1>The Winter Light <span class="brand__dot">·</span> Merry Christmas </h1>
+      <p>Hãy sống chậm lại một chút để thấy được nhiều hơn!</p>
+    </div>
+    <div class="actions">
+      <button class="btn" id="soundBtn" type="button" aria-pressed="true" title="Tắt âm thanh">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M11 5 6.5 9H3v6h3.5L11 19z"/>
+          <path class="wave" d="M15.2 8.6a4.8 4.8 0 0 1 0 6.8"/>
+          <path class="wave" d="M18.2 5.8a9 9 0 0 1 0 12.4"/>
+          <path class="mute-x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>
+        </svg>
+        <span>Âm thanh</span>
+      </button>
+      <button class="btn" id="replayBtn" type="button" title="Chơi lại từ đầu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 12a8 8 0 1 1-2.4-5.7"/>
+          <path d="M20 4.5V9h-4.5"/>
+        </svg>
+        <span>Chơi lại</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== khung cảnh chính ===== -->
+  <main class="stage" id="stage">
+    <div class="stage__glow" aria-hidden="true"></div>
+    <svg id="scene" viewBox="0 0 1440 940" preserveAspectRatio="xMidYMax meet" role="group" aria-label="Khung cảnh Giáng sinh tương tác">
+      <defs>
+        <linearGradient id="starG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff3c4"/>
+          <stop offset=".55" stop-color="#ffd35f"/>
+          <stop offset="1" stop-color="#ecaa30"/>
+        </linearGradient>
+        <radialGradient id="starAura">
+          <stop offset="0" stop-color="#ffdf8c" stop-opacity=".85"/>
+          <stop offset=".42" stop-color="#ffc44d" stop-opacity=".28"/>
+          <stop offset="1" stop-color="#ffc44d" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="litGlowG">
+          <stop offset="0" stop-color="#ffdf9a" stop-opacity=".55"/>
+          <stop offset=".5" stop-color="#ffc45c" stop-opacity=".22"/>
+          <stop offset="1" stop-color="#ffc45c" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="haloG">
+          <stop offset="0" stop-color="#ffe7a8" stop-opacity=".95"/>
+          <stop offset=".45" stop-color="#ffcf6a" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#ffcf6a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="bulbG" cx=".38" cy=".32" r=".75">
+          <stop offset="0" stop-color="#fff2cc"/>
+          <stop offset=".45" stop-color="#ffd87a"/>
+          <stop offset="1" stop-color="#e89a2e"/>
+        </radialGradient>
+        <radialGradient id="bulbOffG" cx=".38" cy=".32" r=".75">
+          <stop offset="0" stop-color="#bfe0dd" stop-opacity=".5"/>
+          <stop offset=".55" stop-color="#5c8e94" stop-opacity=".38"/>
+          <stop offset="1" stop-color="#2b4a52" stop-opacity=".55"/>
+        </radialGradient>
+        <radialGradient id="poolG">
+          <stop offset="0" stop-color="#ffe3a0" stop-opacity=".3"/>
+          <stop offset=".45" stop-color="#ffd27a" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="giftGlowG">
+          <stop offset="0" stop-color="#fff8d8" stop-opacity=".98"/>
+          <stop offset=".5" stop-color="#ffd35f" stop-opacity=".62"/>
+          <stop offset="1" stop-color="#ffd35f" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="puffG">
+          <stop offset="0" stop-color="#eee3d1" stop-opacity=".85"/>
+          <stop offset=".55" stop-color="#eee3d1" stop-opacity=".45"/>
+          <stop offset="1" stop-color="#eee3d1" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="ballRed" cx=".36" cy=".32" r=".75">
+          <stop offset="0" stop-color="#ff9a86"/>
+          <stop offset="1" stop-color="#b63d30"/>
+        </radialGradient>
+        <radialGradient id="ballGold" cx=".36" cy=".32" r=".75">
+          <stop offset="0" stop-color="#ffe9a6"/>
+          <stop offset="1" stop-color="#c8922c"/>
+        </radialGradient>
+        <radialGradient id="ballTeal" cx=".36" cy=".32" r=".75">
+          <stop offset="0" stop-color="#96e6d6"/>
+          <stop offset="1" stop-color="#1f7a70"/>
+        </radialGradient>
+        <filter id="auroraSoft" filterUnits="userSpaceOnUse" x="-1005" y="-20" width="3470" height="550">
+          <feGaussianBlur stdDeviation="16"/>
+        </filter>
+        <filter id="auroraRayBlur" filterUnits="userSpaceOnUse" x="-780" y="40" width="2780" height="440">
+          <feGaussianBlur stdDeviation="3.5"/>
+        </filter>
+        <linearGradient id="auroraBaseG1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8b7bff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#5f8cff" stop-opacity=".14"/>
+          <stop offset=".6" stop-color="#3fe0d0" stop-opacity=".24"/>
+          <stop offset=".8" stop-color="#6bffc0" stop-opacity=".32"/>
+          <stop offset=".93" stop-color="#6bffc0" stop-opacity=".12"/>
+          <stop offset="1" stop-color="#6bffc0" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraBaseG2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b388ff" stop-opacity="0"/>
+          <stop offset=".35" stop-color="#b388ff" stop-opacity=".16"/>
+          <stop offset=".62" stop-color="#6fa8ff" stop-opacity=".2"/>
+          <stop offset=".82" stop-color="#4fd8ff" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#4fd8ff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraBaseG3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d39bff" stop-opacity="0"/>
+          <stop offset=".4" stop-color="#c290ff" stop-opacity=".2"/>
+          <stop offset=".72" stop-color="#8f8cff" stop-opacity=".18"/>
+          <stop offset="1" stop-color="#6fa8ff" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraRayG1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#b388ff" stop-opacity="0"/>
+          <stop offset=".15" stop-color="#b388ff" stop-opacity=".18"/>
+          <stop offset=".36" stop-color="#5ec8ff" stop-opacity=".3"/>
+          <stop offset=".6" stop-color="#6bffc0" stop-opacity=".52"/>
+          <stop offset=".8" stop-color="#8affd1" stop-opacity=".62"/>
+          <stop offset=".93" stop-color="#6bffc0" stop-opacity=".3"/>
+          <stop offset="1" stop-color="#6bffc0" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="auroraRayG2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#d39bff" stop-opacity="0"/>
+          <stop offset=".2" stop-color="#d39bff" stop-opacity=".26"/>
+          <stop offset=".46" stop-color="#7ac8ff" stop-opacity=".34"/>
+          <stop offset=".72" stop-color="#7fffd6" stop-opacity=".55"/>
+          <stop offset=".9" stop-color="#8affd1" stop-opacity=".4"/>
+          <stop offset="1" stop-color="#6bffc0" stop-opacity="0"/>
+        </linearGradient>
+      </defs>
+      <g id="sky"></g>
+
+      <!-- ================= CỰC QUANG (AURORA) ================= -->
+      <g id="aurora" aria-hidden="true">
+        <g class="aurora__glow" filter="url(#auroraSoft)">
+          <path class="aurora__band aurora__band--1" fill="url(#auroraBaseG1)" d="M-950,235 C-650,170 -350,290 -20,245 C280,200 560,305 860,250 C1160,195 1460,295 1760,235 C2000,190 2200,260 2390,220 L2390,395 C2200,445 2000,385 1760,425 C1460,470 1160,390 860,430 C560,470 280,405 -20,440 C-350,475 -650,385 -950,430 Z"/>
+          <path class="aurora__band aurora__band--2" fill="url(#auroraBaseG2)" d="M-950,150 C-600,100 -300,180 0,130 C300,85 600,175 900,120 C1200,70 1500,160 1800,110 C2000,80 2200,140 2390,105 L2390,290 C2200,335 2000,270 1800,315 C1500,360 1200,285 900,330 C600,375 300,305 0,345 C-300,385 -600,295 -950,335 Z"/>
+          <path class="aurora__band aurora__band--3" fill="url(#auroraBaseG3)" d="M-950,95 C-620,50 -300,120 0,80 C300,42 600,120 900,75 C1200,35 1500,110 1800,65 C2020,38 2220,95 2390,65 L2390,220 C2220,265 2020,205 1800,245 C1500,290 1200,215 900,260 C600,300 300,240 0,280 C-300,315 -620,240 -950,275 Z"/>
+        </g>
+        <g class="aurora__curtain" filter="url(#auroraRayBlur)">
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.5" d="M432.25,125 C378,202 366.5,283.4 412,345 C423.2,352 456.8,352 468,345 C513.5,283.4 518,202 463.75,125 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.62" d="M484.65,80 C449,193.75 456.7,314 486.6,405 C493.96,412 516.04,412 523.4,405 C553.3,314 541,193.75 505.35,80 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.55" d="M546.45,150 C486,202.5 470.1,258 520.8,300 C533.28,307 570.72,307 583.2,300 C633.9,258 642,202.5 581.55,150 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.6" d="M593,110 C562,201 566,297.2 592,370 C598.4,377 617.6,377 624,370 C650,297.2 642,201 611,110 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.55" d="M503.3,170 C494,247 499.4,328.4 507.2,390 C509.12,397 514.88,397 516.8,390 C524.6,328.4 518,247 508.7,170 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.52" d="M834.5,100 C788,170 775,244 814,300 C823.6,307 852.4,307 862,300 C901,244 908,170 861.5,100 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.68" d="M860,75 C798,192.95 806,317.64 858,412 C870.8,419 909.2,419 922,412 C974,317.64 958,192.95 896,75 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.56" d="M948.1,130 C914,205.25 905.8,284.8 934.4,345 C941.44,352 962.56,352 969.6,345 C998.2,284.8 1002,205.25 967.9,130 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.55" d="M903.08,150 C893,237.5 884.35,330 892.8,400 C894.88,407 901.12,407 903.2,400 C911.65,330 919,237.5 908.92,150 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.5" d="M1403.8,135 C1348,203.25 1334.4,275.4 1381.2,330 C1392.72,337 1427.28,337 1438.8,330 C1485.6,275.4 1492,203.25 1436.2,135 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.55" d="M1534,120 C1472,177.75 1456,238.8 1508,285 C1520.8,292 1559.2,292 1572,285 C1624,238.8 1632,177.75 1570,120 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.4" d="M105.8,150 C50,207.75 34.4,268.8 81.2,315 C92.72,322 127.28,322 138.8,315 C185.6,268.8 194,207.75 138.2,150 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.4" d="M1177.65,145 C1142,211.5 1131.7,281.8 1161.6,335 C1168.96,342 1191.04,342 1198.4,335 C1228.3,281.8 1234,211.5 1198.35,145 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.5" d="M1835.6,120 C1786,193.5 1772.8,271.2 1814.4,330 C1824.64,337 1855.36,337 1865.6,330 C1907.2,271.2 1914,193.5 1864.4,120 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG1)" opacity="0.42" d="M-325.5,145 C-372,216.75 -383,292.6 -344,350 C-334.4,357 -305.6,357 -296,350 C-257,292.6 -252,216.75 -298.5,145 Z"/>
+          <path class="aurora__ray" fill="url(#auroraRayG2)" opacity="0.35" d="M-657.5,140 C-704,203 -713,269.6 -674,320 C-664.4,327 -635.6,327 -626,320 C-587,269.6 -584,203 -630.5,140 Z"/>
+        </g>
+      </g>
+
+      <!-- ================= CÂY THÔNG CHÍNH (ảnh assets/img/tree.png) ================= -->
+      <ellipse id="treeGlow" cx="720" cy="430" rx="320" ry="330" fill="url(#litGlowG)"/>
+      <g class="tree">
+        <image href="assets/img/tree2.png" x="405" y="-7.5" width="630" height="888" preserveAspectRatio="xMidYMid meet" pointer-events="none"/>
+        <image class="snow-man" href="assets/img/nguoi_tuyet.png" x="314" y="568" width="300" height="300" alt="" aria-hidden="true"/>
+      </g>
+
+      <!-- dây kim tuyến chấm bi -->
+      <g fill="none" stroke="#ffe6b0" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 9" opacity=".38">
+        <path d="M652,300 Q735,326 812,288"/>
+        <path d="M606,436 Q720,472 842,414"/>
+        <path d="M552,596 Q720,652 896,590"/>
+      </g>
+
+      <!-- ================= NGÔI SAO CÓ FACET ================= -->
+      <g class="star" transform="translate(720,112)">
+        <circle class="star__hit" r="78"/>
+        <circle class="star__aura" r="118" fill="url(#starAura)"/>
+        <circle class="star__burst" r="260" fill="url(#starAura)"/>
+        <path class="star__rays" d="M0,-86 L5.5,-5.5 L86,0 L5.5,5.5 L0,86 L-5.5,5.5 L-86,0 L-5.5,-5.5 Z" fill="url(#starG)"/>
+        <g class="star__body">
+          <polygon points="0,0 0,-54 13.23,-18.20" fill="#ffec9d"/>
+          <polygon points="0,0 0,-54 -13.23,-18.20" fill="#fff3b8"/>
+          <polygon points="0,0 51.35,-16.69 13.23,-18.20" fill="#ffe27a"/>
+          <polygon points="0,0 51.35,-16.69 21.40,6.95" fill="#ffc94f"/>
+          <polygon points="0,0 31.74,43.69 21.40,6.95" fill="#ffd766"/>
+          <polygon points="0,0 31.74,43.69 0,22.5" fill="#f2b23c"/>
+          <polygon points="0,0 -31.74,43.69 0,22.5" fill="#ffe083"/>
+          <polygon points="0,0 -31.74,43.69 -21.40,6.95" fill="#ffcf5c"/>
+          <polygon points="0,0 -51.35,-16.69 -21.40,6.95" fill="#ffd35f"/>
+          <polygon points="0,0 -51.35,-16.69 -13.23,-18.20" fill="#ffeaa0"/>
+          <polygon points="0,-54 13.23,-18.20 51.35,-16.69 21.40,6.95 31.74,43.69 0,22.5 -31.74,43.69 -21.40,6.95 -51.35,-16.69 -13.23,-18.20"
+                   fill="none" stroke="#f0b23e" stroke-width="1.4" stroke-linejoin="round" opacity=".9"/>
+          <circle r="2.6" fill="#fff8dc" opacity=".75"/>
+        </g>
+      </g>
+
+      <!-- các lớp động do scene.js dựng -->
+      <g id="deco"></g>
+      <g id="village"></g>
+      <g id="hintLayer"></g>
+      <g id="bulbs"></g>
+      <g id="gifts"></g>
+      <g id="frontSnow"></g>
+
+    </svg>
+  </main>
+
+  <!-- ===== thanh trạng thái ngang ===== -->
+  <footer class="hud">
+    <div class="hud__label">
+      <svg class="hud__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 18h6M10 21h4"/>
+        <path d="M12 3a6 6 0 0 0-3.5 10.9c.5.4.8 1 .8 1.6h5.4c0-.6.3-1.2.8-1.6A6 6 0 0 0 12 3z"/>
+      </svg>
+      <span>Đã thắp sáng: <b id="count">0</b>/10 đèn</span>
+    </div>
+    <div class="track" id="track" role="progressbar" aria-label="Tiến độ thắp sáng" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+      <div class="track__fill" id="fill"></div>
+    </div>
+    <div class="hud__hint" id="hint">Thắp sáng toàn bộ để mở quà ngôi sao</div>
+  </footer>
+
+  <!-- ===== toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- ===== modal lời chúc ===== -->
+  <div class="modal" id="wishModal" role="dialog" aria-modal="true" aria-labelledby="wishTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="wish" role="document">
+      <div class="wish__badge" id="wishIcon" aria-hidden="true">🎁</div>
+      <p class="wish__eyebrow" id="wishEyebrow">Món quà 1</p>
+      <h2 class="wish__title" id="wishTitle">Lời chúc Giáng Sinh</h2>
+      <p class="wish__text" id="wishText"></p>
+      <div class="wish__actions">
+        <button class="btn btn--gold" id="wishClose" type="button">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
